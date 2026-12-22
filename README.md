@@ -46,3 +46,68 @@ ansible-aws-project/
 ├── site.yml
 └── README.md
 ```
+## Installation and Execution
+
+### 1. Install Ansible
+
+```bash
+sudo apt update
+sudo apt install ansible -y
+```
+
+### 2. Install AWS Collection
+
+```bash
+ansible-galaxy collection install amazon.aws
+```
+
+### 3. Configure AWS Credentials
+
+Configure your AWS CLI profile:
+
+```bash
+aws configure --profile new-aws
+```
+
+### 4. Check Dynamic Inventory
+
+```bash
+ansible-inventory -i inventory/aws_ec2.yml --graph
+```
+
+### 5. Test Server Connectivity
+
+```bash
+ansible -i inventory/aws_ec2.yml role_web -m ping
+```
+
+### 6. Check Playbook Syntax
+
+```bash
+ansible-playbook -i inventory/aws_ec2.yml site.yml --syntax-check
+```
+
+### 7. Run Ansible Playbook
+
+```bash
+ansible-playbook -i inventory/aws_ec2.yml site.yml --ask-vault-pass
+```
+
+Enter your Ansible Vault password when prompted.
+
+### 8. Verify Idempotency
+
+Run the playbook again:
+
+```bash
+ansible-playbook -i inventory/aws_ec2.yml site.yml --ask-vault-pass
+```
+
+Expected result: `changed=0` on all configured servers.
+
+## Security
+
+- Sensitive variables are encrypted using Ansible Vault.
+- SSH private keys and AWS credentials must never be committed to GitHub.
+- The deployed secret file uses root-only permissions (`0600`).
+- Keep your Vault password private.
