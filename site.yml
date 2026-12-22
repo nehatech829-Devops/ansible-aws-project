@@ -1,0 +1,8 @@
+---
+- name: Configure AWS Web Servers
+  hosts: role_web
+  become: yes
+
+  roles:
+    - common
+    - web

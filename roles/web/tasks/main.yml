@@ -1,0 +1,28 @@
+
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Start and enable Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+- name: Deploy custom website
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+- name: Store encrypted project secret securely
+  ansible.builtin.copy:
+    content: "{{ vault_project_secret }}"
+    dest: /etc/ansible-project-secret
+    owner: root
+    group: root
+    mode: '0600'
+  no_log: true
